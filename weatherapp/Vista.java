@@ -1,6 +1,9 @@
 package weatherapp;
 
+import java.time.format.DateTimeFormatter;
+import java.util.Calendar;
 import java.util.Date;
+import java.util.prefs.Preferences;
 
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
@@ -17,10 +20,11 @@ public class Vista extends JFrame {
 
     public Vista() {
         setTitle("El Tiempo");
-        setSize(300, 150);
+        setSize(400, 250);
 
         lblCiudad = new JLabel("Elija su ciudad:");
         txtCiudad = new JTextField(40);
+        
 
         JPanel panel = new JPanel();
         add(panel);
@@ -30,27 +34,54 @@ public class Vista extends JFrame {
 
         panel.add(lblCiudad);
         panel.add(txtCiudad);
-        txtCiudad.addActionListener(evento -> {
-            String ciudad = txtCiudad.getText();
-            modelo.seleccionarCiudad(ciudad);
-            actualizarIconos();
-        });
 
         panelIconos = new JPanel();
         panel.add(panelIconos);
 
-        actualizarIconos();
+        // Preferencias para guardar la ciudad seleccionada
+        Preferences prefs = Preferences.userNodeForPackage(getClass());
+        String ciudadGuardada = prefs.get("ciudad", null);
+        if (ciudadGuardada != null) {
+            txtCiudad.setText(ciudadGuardada);
+            modelo.seleccionarCiudad(ciudadGuardada);
+        }
+        txtCiudad.addActionListener(evento -> {
+            String ciudad = txtCiudad.getText();
+            System.out.println("Ciudad seleccionada: " + ciudad);
+            prefs.put("ciudad", ciudad);
+            actualizar();
+        });
+
+        actualizar();
+    }
+
+
+    private void actualizar() {
+        Preferences prefs = Preferences.userNodeForPackage(getClass());
+        String ciudad = prefs.get("ciudad", null);
+        if (ciudad != null) {
+            modelo.seleccionarCiudad(ciudad);
+            actualizarIconos();
+        }   
     }
 
     private void actualizarIconos() {
         panelIconos.removeAll();
         Date hoy = new Date(System.currentTimeMillis());
         for (int dia = 0; dia < 5; dia++) {
-            Date fecha = new Date(hoy.getTime() + dia * 24 * 60 * 60 * 1000);
-            String prediccion = modelo.obtenerPrediccion(fecha);
-            double temperatura = modelo.obtenerTemperatura(fecha);  
-            panelIconos.add(new IconoDia(fecha.toString(), prediccion, temperatura));
+            Prediccion prediccion = modelo.obtenerPrediccion(dia);
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(hoy);
+            cal.add(Calendar.DAY_OF_YEAR, dia);
+            Date fecha = cal.getTime();
+            System.out.println("Prediccion para " + fecha + ": " + prediccion);
+            // Patrón de fecha: día de la semana en formato local
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE");
+            panelIconos.add(new IconoDia(
+                formatter.format(fecha.toInstant().atZone(java.time.ZoneId.systemDefault()).toLocalDate()),
+                prediccion));
         }
+        panelIconos.revalidate();
     }
 
 
