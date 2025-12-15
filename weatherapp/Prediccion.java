@@ -1,9 +1,9 @@
 package weatherapp;
 
 public class Prediccion {
-    int weatherCode;
-    double temperatureMax;
-    double temperatureMin;
+    private int weatherCode;
+    private double temperatureMax;
+    private double temperatureMin;
 
     public Prediccion(int weatherCode, double temperatureMax, double temperatureMin) {
         this.weatherCode = weatherCode;

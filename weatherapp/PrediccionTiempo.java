@@ -10,20 +10,19 @@ public class PrediccionTiempo {
     
     private String ciudad;
     private Map<String, City> catalogoCiudades;
-    // private int[] weatherCodes;
-    // private double[] temperatures_max;
-    // private double[] temperatures_min;
+
     private Prediccion[] predicciones;
 
     public PrediccionTiempo() {
-        this.ciudad = ""; //Valor nulo, para representar que no se ha seleccionado ciudad.
-        // this.weatherCodes = new int[] {0, 0, 0, 0, 0}; // Valores por defecto
-        // this.temperatures_max = new double[] {20.0, 20.0, 20.0, 20.0, 20.0};
-        // this.temperatures_min = new double[] {10.0, 10.0, 10.0, 10.0, 10.0};
-
+        this.ciudad = ""; //Valor vacío, para representar que no se ha seleccionado ciudad.
         catalogoCiudades = City.readCities();
     }
 
+    /** 
+     * Mediante este método, el modelo recibe la orden de seleccionar una ciudad.
+     * Al seleccionar una ciudad, se descargan los datos meteorológicos correspondientes.
+     * @param ciudad Nombre de la ciudad a seleccionar.
+     */
     public void seleccionarCiudad(String ciudad) {
         this.ciudad = ciudad;
         City city = catalogoCiudades.get(ciudad);

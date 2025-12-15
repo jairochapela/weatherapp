@@ -19,18 +19,18 @@ public class IconoDia extends JPanel{
        if (prediccion != null) {
         switch (prediccion.getWeatherCode()) {
             case 0:
-                emoji = "\u2600"; // Sol
+                emoji = "☀️"; // Sol
                 break;
             case 3:
-                emoji = "\u2601"; // Nube
+                emoji = "☁️"; // Nube
                 break;
             case 1:
             case 2:
-                emoji = "\u26C5"; // Nube con sol
+                emoji = "⛅"; // Nube con sol
                 break;
             case 45:
             case 48:
-                emoji = "\u1F32B"; // Niebla
+                emoji = "🌫️"; // Niebla
                 break;
             case 51:
             case 53:
@@ -45,12 +45,12 @@ public class IconoDia extends JPanel{
             case 80:
             case 81:
             case 82:
-                emoji = "\u2614"; // Paraguas con lluvia
+                emoji = "🌧️"; // Paraguas con lluvia
                 break;
             case 95:
             case 96:
             case 99:
-                emoji = "\u26A1"; // Rayo
+                emoji = "⚡"; // Rayo
                 break;
             case 71:
             case 73:
@@ -58,10 +58,10 @@ public class IconoDia extends JPanel{
             case 77:
             case 85:
             case 86:
-                emoji = "\u2744"; // Copo de nieve
+                emoji = "❄️"; // Copo de nieve
                 break;
             default:
-                emoji = "\u2753"; // Signo de interrogación
+                emoji = "❓"; // Signo de interrogación
                 break;
         }
        }

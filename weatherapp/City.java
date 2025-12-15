@@ -1,7 +1,6 @@
 package weatherapp;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -37,6 +36,12 @@ public class City {
         return timezone;
     }
 
+    
+    /**
+     * Este método lee los datos de las ciudades de un archivo CSV y devuelve un mapa
+     * que asocia el nombre de la ciudad con su objeto City correspondiente.
+     * @return Mapa de ciudades.
+     */
     public static Map<String, City> readCities() {
         Map<String, City> cities = new HashMap<>();
         // Lógica para leer el archivo y poblar el mapa de ciudades
